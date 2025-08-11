@@ -1,20 +1,21 @@
 package com.group.libraryapp.domain.user;
 
-import javax.persistence.Column;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import javax.persistence.*;
 
+@Entity
 public class User {
 
-    @Id
+    @Id //이 필드는 아이디야~ 라고 알려줌. javax.persistence를 써야함.
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id = null;
 
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false, length = 20) // name varchar(20)
     private String name;
 
     private Integer age;
+
+    protected User() { //JPA를 사용하기 위해서는 기본 생성자가 꼭 필요하다!
+    }
 
     public User(String name, Integer age) {
         if (name == null || name.isBlank()) {

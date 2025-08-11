@@ -14,7 +14,7 @@ public class UserResponse {
     }
 
     public UserResponse(User user) {
-        this.id = user.getId();
+        this.id = user.getId(); //생성자에서 user의 getter들을 호출한다.
         this.name = user.getName();
         this.age = user.getAge();
     }

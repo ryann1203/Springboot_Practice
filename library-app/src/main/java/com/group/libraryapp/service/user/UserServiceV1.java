@@ -3,7 +3,7 @@ package com.group.libraryapp.service.user;
 import com.group.libraryapp.dto.user.request.UserCreateRequest;
 import com.group.libraryapp.dto.user.request.UserUpdateRequest;
 import com.group.libraryapp.dto.user.response.UserResponse;
-import com.group.libraryapp.repository.user.UserRepository;
+import com.group.libraryapp.repository.user.UserJdbcRepository;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
@@ -12,34 +12,34 @@ import java.util.List;
 @Service
 public class UserServiceV1 {
 
-    private final UserRepository userRepository;
+    private final UserJdbcRepository UserJdbcRepository;
 
-    public UserServiceV1(UserRepository userRepository) {
-        this.userRepository = userRepository;
+    public UserServiceV1(UserJdbcRepository UserJdbcRepository) {
+        this.UserJdbcRepository = UserJdbcRepository;
     }
 
     public void saveUser(UserCreateRequest request) {
-        userRepository.saveUser(request.getName(), request.getAge());
+        UserJdbcRepository.saveUser(request.getName(), request.getAge());
     }
 
     public void updateUser(UserUpdateRequest request) {
-        boolean isUserNotExist = userRepository.isUserNotExist(request.getId());
+        boolean isUserNotExist = UserJdbcRepository.isUserNotExist(request.getId());
         if (isUserNotExist) {
             throw new IllegalArgumentException();
         }
 
-        userRepository.updateUser(request.getName(), request.getId());
+        UserJdbcRepository.updateUser(request.getName(), request.getId());
     }
 
     public List<UserResponse> getUsers() {
-        return userRepository.getUsers();
+        return UserJdbcRepository.getUsers();
     }
 
     public void deleteUser(String name){
-        if (userRepository.isUserNotExist(name)) {
+        if (UserJdbcRepository.isUserNotExist(name)) {
             throw new IllegalArgumentException();
         }
-        userRepository.deleteUser(name);
+        UserJdbcRepository.deleteUser(name);
     }
 
 }

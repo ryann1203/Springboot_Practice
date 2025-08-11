@@ -6,19 +6,19 @@ import java.util.Date;
 public class FruitRequest {
     private int id;
 
-    public int getId() {
+    public long getId() {
         return id;
     }
 
     private String name;
-    private Date warehousingDate;
+    private LocalDate warehousingDate;
     private long price;
 
     public long getPrice() {
         return price;
     }
 
-    public Date getWarehousingDate() {
+    public LocalDate getWarehousingDate() {
         return warehousingDate;
     }
 
@@ -34,7 +34,7 @@ public class FruitRequest {
         this.name = name;
     }
 
-    public void setWarehousingDate(Date warehousingDate) {
+    public void setWarehousingDate(LocalDate warehousingDate) {
         this.warehousingDate = warehousingDate;
     }
 
